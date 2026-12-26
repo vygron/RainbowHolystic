@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Colours come from the foundation's logo: lake water, lotus pink, rainbow sun. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-lake: #12364a;
+  --color-lake-soft: #48646f;
+  --color-lotus: #c22a68;
+  --color-lotus-deep: #9c1d51;
+  --color-sun: #f8bf45;
+  --color-water: #e6f3f9;
+  --color-blush: #fdeef3;
+  --color-butter: #fff4d6;
+  --color-line: #cfe0e8;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-display: var(--font-laila), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
+  body {
+    background: #fff;
+    color: var(--color-lake);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  p, li, blockquote { text-wrap: pretty; }
+  button, summary, label { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-lotus);
+    outline-offset: 3px;
+  }
+  dialog::backdrop { background: rgb(18 54 74 / 0.6); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+  .section { padding-block: clamp(4rem, 8vw, 7rem); }
+  .kicker { color: var(--color-lotus); font-weight: 600; margin-bottom: 0.75rem; }
+  .h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3.25rem; padding: 0.5rem 1.6rem; border-radius: 999px;
+    font-weight: 600; line-height: 1.25; text-align: center;
+    transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .btn-primary { background: var(--color-lotus); color: #fff; }
+  .btn-primary:hover { background: var(--color-lotus-deep); }
+  .btn-outline { border: 2px solid var(--color-lake); color: var(--color-lake); }
+  .btn-outline:hover { background: var(--color-lake); color: #fff; }
+  .btn-sun { background: var(--color-sun); color: var(--color-lake); }
+  .btn-sun:hover { background: #ffd373; }
+  /* The recurring lotus-petal shape for pictures */
+  .petal { border-radius: 7rem 1.5rem 7rem 1.5rem; overflow: hidden; }
+  .petal-flip { border-radius: 1.5rem 7rem 1.5rem 7rem; overflow: hidden; }
+}
+
+.hero-art {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+}
+
+@media (max-width: 640px) {
+  .petal { border-radius: 4.5rem 1.25rem 4.5rem 1.25rem; }
+  .petal-flip { border-radius: 1.25rem 4.5rem 1.25rem 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

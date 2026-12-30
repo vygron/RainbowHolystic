@@ -7,4 +7,4 @@ settings in `.env.example`. On your own computer, start `checkout-api` and `chec
     npm install
     npm run dev      # http://localhost:3000
 
-Prices charged are set in the shop's admin. The prices written on this page are only text, so change both.
+Journeys, prices, preview links, testimonials, the invitation video and policy pages come from the shop's admin and refresh about every 15 seconds. Coaching prices are text in `src/app/page.tsx`. Building needs `API_URL` and a running shop.

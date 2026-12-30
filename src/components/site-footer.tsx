@@ -1,8 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import logo from "@/assets/logo.jpg";
+import { catalog } from "@/lib/catalog";
 import { INSTAGRAM } from "@/lib/content";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { policies } = await catalog();
   return (
     <footer className="pt-14 pb-32 md:pb-14">
       <div className="wrap grid gap-8 sm:grid-cols-[auto_1fr] sm:items-center">
@@ -20,6 +23,13 @@ export function SiteFooter() {
             </a>{" "}
             on Instagram · Digital journeys are final sale; access problems will always be fixed.
           </p>
+          {policies.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-x-6">
+              {policies.map(({ kind, title }) => (
+                <li key={kind}><Link href={`/policies/${kind}`} className="inline-block py-1 font-semibold underline">{title}</Link></li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>

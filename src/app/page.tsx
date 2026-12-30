@@ -14,10 +14,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StickyBar } from "@/components/sticky-bar";
 import {
-  ages, beforeAfter, bonuses, credentials, days, easierWay, faqs, forYouIf, heroQuotes,
-  invitationVideo, moments, notRequired, petalColors, plans, stats, steps, stories,
-  videoStories, waitIf,
+  ages, beforeAfter, bonuses, credentials, days, easierWay, forYouIf, heroQuotes,
+  moments, notRequired, petalColors, plans, shopIds, stats, steps, videoStories, waitIf,
+  type ProductId,
 } from "@/lib/content";
+import { catalog, youtubePlayer } from "@/lib/catalog";
+import { faqs } from "@/lib/faqs";
+import { days as journeyDays, journeyShop, perDay } from "@/lib/journeys";
+import { rupees } from "@/lib/shop";
 
 const storyArt = { children: childrenArt, sisters: sistersArt, bridge };
 
@@ -29,6 +33,31 @@ function Heading({ kicker, children, lede }: { kicker?: string; children: React.
       {lede && <p className="mt-5 max-w-2xl text-xl leading-relaxed">{lede}</p>}
     </div>
   );
+}
+
+/** "Add to cart" for one journey, with its price when `priced`. Not shown while the journey is hidden in the admin. */
+async function Buy({ journey, className, priced, children }: { journey: ProductId; className: string; priced?: boolean; children: React.ReactNode }) {
+  const product = (await journeyShop())[journey];
+  return product && <AddToCart id={shopIds[journey]} className={className}>{children}{priced && rupees(product.price)}</AddToCart>;
+}
+
+function Previews({ name, youtubeUrl, instagramUrl, className = "" }: { name: string; youtubeUrl: string; instagramUrl: string; className?: string }) {
+  const links = [["YouTube", youtubeUrl], ["Instagram", instagramUrl]].filter(([, url]) => url);
+  return links.length > 0 && (
+    <p className={`flex flex-wrap gap-x-5 text-base font-semibold ${className}`}>
+      {links.map(([place, url]) => (
+        <a key={place} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Preview on ${place}: ${name}`} className="py-1 underline">Preview on {place}</a>
+      ))}
+    </p>
+  );
+}
+
+/** A video from the admin: YouTube plays here, anything else opens where it is. */
+function Video({ link, title, className = "" }: { link: string; title: string; className?: string }) {
+  const player = youtubePlayer(link);
+  return player
+    ? <iframe src={player} title={title} loading="lazy" allowFullScreen className={`w-full rounded-3xl bg-black ${className || "aspect-video"}`} />
+    : <a href={link} target="_blank" rel="noopener noreferrer" className="btn btn-sun">Watch the video</a>;
 }
 
 function CheckList({ items, tone = "text-lotus" }: { items: string[]; tone?: string }) {
@@ -60,7 +89,7 @@ function Hero() {
         </p>
         <div id="hero-actions" className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="#pricing" className="btn btn-primary">See the journeys &amp; prices</Link>
-          <AddToCart journey="bundle" className="btn-outline bg-white">Get both journeys — ₹4,999</AddToCart>
+          <Buy journey="bundle" priced className="btn-outline bg-white">Get both journeys — </Buy>
         </div>
       </div>
       <Image
@@ -82,7 +111,8 @@ function Hero() {
   );
 }
 
-function Proof() {
+async function Proof() {
+  const { bundle, saving, singleLine, bundleLine } = await journeyShop();
   return (
     <section className="section">
       <div className="wrap">
@@ -97,28 +127,30 @@ function Proof() {
             </figure>
           ))}
         </div>
-        <p className="mt-12 text-xl font-semibold">Both journeys together ₹4,999 · save ₹999 vs. separately</p>
+        {bundle && <p className="mt-12 text-xl font-semibold">Both journeys together {rupees(bundle.price)}{saving > 0 && ` · save ${rupees(saving)} vs. separately`}</p>}
         <p className="mt-2 text-base text-lake-soft">
-          Special price ₹2,999 each (full value ₹4,999) · Bundle price ₹4,999 for both journeys · Self-paced · Begin any day
+          {[singleLine, bundleLine, "Self-paced", "Begin any day"].filter(Boolean).join(" · ")}
         </p>
       </div>
     </section>
   );
 }
 
-function Journeys() {
+async function Journeys() {
+  const shop = await journeyShop();
+  const { bundle, apart, saving } = shop;
   const journeys = [
     {
-      id: "quest" as const, art: childrenArt, shape: "petal", audience: "For Divine Children · Ages 3+", title: "The Rainbow Lotus Quest", cta: "Join the Quest",
+      id: "quest" as const, art: childrenArt, shape: "petal", audience: "For Divine Children · Ages 3+", cta: "Join the Quest",
       alt: "Joyful children from cultures around the world drawing rainbows and lotus flowers beneath a glowing golden lotus",
       text: "An 11-day Divine Children Life Vision Journey. Twelve life skills — happy body, rainbow plate, feelings, screens, sleep, kindness, money and inner light — through video lessons, a colourful workbook, daily quest cards, badges and Light Points.",
     },
     {
-      id: "sisters" as const, art: sistersArt, shape: "petal-flip", audience: "For Divine Sisters · Women", title: "Divine Sisters Life Vision Journey", cta: "Begin my journey",
+      id: "sisters" as const, art: sistersArt, shape: "petal-flip", audience: "For Divine Sisters · Women", cta: "Begin my journey",
       alt: "Divine Sisters from cultures around the world laughing together beside a lotus pond",
       text: "Your own 11 days across the twelve petals — celebrate you, spiritual wellbeing, joyful home, divine routines, loving relationships, financial abundance — ending with your one-page Divine Life Vision and signed Divine Promise.",
     },
-  ];
+  ].flatMap((j) => { const product = shop[j.id]; return product ? [{ ...j, product }] : []; });
   return (
     <section id="journeys" className="section bg-water">
       <div className="wrap">
@@ -134,39 +166,39 @@ function Journeys() {
             <article key={j.id} className="flex flex-col">
               <Image src={j.art} alt={j.alt} sizes="(max-width: 768px) 92vw, 560px" className={`${j.shape} aspect-[5/4] w-full object-cover object-[50%_58%]`} />
               <p className="mt-6 font-semibold text-lotus">{j.audience}</p>
-              <h3 className="mt-1 text-3xl">{j.title}</h3>
+              <h3 className="mt-1 text-3xl">{j.product.name}</h3>
               <p className="mt-3">{j.text}</p>
               <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
                 <p className="leading-tight">
                   <span className="text-base">Special price: </span>
-                  <strong className="text-3xl">₹2,999</strong>
-                  <span className="block text-base text-lake-soft">Full value: <s>₹4,999</s></span>
+                  <strong className="text-3xl">{rupees(j.product.price)}</strong>
+                  {j.product.regularPrice && <span className="block text-base text-lake-soft">Full value: <s>{rupees(j.product.regularPrice)}</s></span>}
                 </p>
-                <AddToCart journey={j.id} className="btn-primary">{j.cta}</AddToCart>
+                <Buy journey={j.id} className="btn-primary">{j.cta}</Buy>
               </div>
             </article>
           ))}
         </div>
 
-        <article className="mt-16 grid items-center gap-10 rounded-[2rem] bg-butter p-7 sm:p-12 md:grid-cols-2">
+        {bundle && <article className="mt-16 grid items-center gap-10 rounded-[2rem] bg-butter p-7 sm:p-12 md:grid-cols-2">
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             <BookCover book="children" className="-rotate-2" />
             <BookCover book="sisters" className="translate-y-4 rotate-2" />
           </div>
           <div>
             <p className="font-semibold text-lotus">Best value · For the whole family</p>
-            <h3 className="mt-1 text-3xl sm:text-4xl">The Family Bundle</h3>
+            <h3 className="mt-1 text-3xl sm:text-4xl">{bundle.name}</h3>
             <p className="mt-3">
               Both 11-day journeys together. As your child uncovers each petal, you live it too — the same language of
               calm, gratitude and joy, spoken by the whole family at the same table.
             </p>
             <p className="mt-5 leading-tight">
-              <span className="text-base">Bundle price: </span><strong className="text-4xl">₹4,999</strong> for both journeys
+              <span className="text-base">Bundle price: </span><strong className="text-4xl">{rupees(bundle.price)}</strong> for both journeys
             </p>
-            <p className="mt-1 text-base"><s>₹5,998 separately</s> · <strong>Save ₹999</strong></p>
-            <AddToCart journey="bundle" className="btn-primary mt-6 w-full sm:w-auto">Bloom together — ₹4,999</AddToCart>
+            {saving > 0 && <p className="mt-1 text-base"><s>{rupees(apart)} separately</s> · <strong>Save {rupees(saving)}</strong></p>}
+            <Buy journey="bundle" priced className="btn-primary mt-6 w-full sm:w-auto">Bloom together — </Buy>
           </div>
-        </article>
+        </article>}
       </div>
     </section>
   );
@@ -223,7 +255,8 @@ function Rajalaxmi() {
   );
 }
 
-function VideoStories() {
+async function VideoStories() {
+  const videos = (await catalog()).testimonials.filter((t) => t.videoUrl);
   return (
     <section className="section bg-lake text-white">
       <div className="wrap">
@@ -236,13 +269,16 @@ function VideoStories() {
           </p>
         </div>
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {videoStories.map((v) => (
+          {videos.map((v) => (
+            <article key={v.id}>
+              <Video link={v.videoUrl} title={`Video testimonial${v.author && `: ${v.author}`}`} className={v.videoUrl.includes("/shorts/") ? "aspect-[9/16]" : ""} />
+              {v.text && <blockquote className="mt-5">“{v.text}”</blockquote>}
+              <p className="mt-3 text-base text-white/80">{[v.author, v.context].filter(Boolean).join(" · ")}</p>
+            </article>
+          ))}
+          {videos.length === 0 && videoStories.map((v) => (
             <article key={v.title}>
-              {v.video ? (
-                <video src={v.video} controls playsInline preload="metadata" aria-label={v.title} className="aspect-[9/16] w-full rounded-3xl bg-black object-cover" />
-              ) : (
-                <Image src={storyArt[v.image]} alt="" sizes="(max-width: 768px) 92vw, 370px" className="petal aspect-[4/3] w-full object-cover object-[50%_60%]" />
-              )}
+              <Image src={storyArt[v.image]} alt="" sizes="(max-width: 768px) 92vw, 370px" className="petal aspect-[4/3] w-full object-cover object-[50%_60%]" />
               <p className="mt-5 font-semibold text-sun">Video testimonial · {v.label}</p>
               <h3 className="mt-1 text-2xl">{v.title}</h3>
               <blockquote className="mt-3">“{v.quote}”</blockquote>
@@ -251,8 +287,8 @@ function VideoStories() {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <AddToCart journey="quest" className="btn-sun">Join the Rainbow Lotus Quest</AddToCart>
-          <AddToCart journey="sisters" className="border-2 border-white hover:bg-white hover:text-lake">Begin my Divine Sisters journey</AddToCart>
+          <Buy journey="quest" className="btn-sun">Join the Rainbow Lotus Quest</Buy>
+          <Buy journey="sisters" className="border-2 border-white hover:bg-white hover:text-lake">Begin my Divine Sisters journey</Buy>
         </div>
       </div>
     </section>
@@ -407,7 +443,7 @@ function LifeSkills() {
           And for you, Divine Sister — whatever your season, your own 11 days across the same twelve petals.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <AddToCart journey="bundle" className="btn-primary">Yes — bloom together, ₹4,999</AddToCart>
+          <Buy journey="bundle" priced className="btn-primary">Yes — bloom together, </Buy>
           <Link href="#pricing" className="btn btn-outline">Compare the journeys</Link>
         </div>
       </div>
@@ -475,7 +511,8 @@ function Petals() {
   );
 }
 
-function Stories() {
+async function Stories() {
+  const stories = (await catalog()).testimonials.filter((t) => !t.videoUrl);
   return (
     <section id="stories" className="section">
       <div className="wrap">
@@ -498,11 +535,12 @@ function Stories() {
             Real hearts. Real homes. Real blooming.
           </Heading>
           <div className="gap-8 md:columns-2 lg:columns-3">
-            {stories.map((s, i) => (
-              <figure key={i} className="mb-8 break-inside-avoid rounded-3xl border border-line p-7">
-                <blockquote className={s.quote.length < 90 ? "text-2xl font-semibold leading-snug" : ""}>“{s.quote}”</blockquote>
+            {stories.map((s) => (
+              <figure key={s.id} className="mb-8 break-inside-avoid rounded-3xl border border-line p-7">
+                {s.image && <Image src={s.image} alt={s.author ? "" : s.text} width={480} height={600} unoptimized className="mb-5 h-auto w-full rounded-2xl" />}
+                {s.text && (s.author || !s.image) && <blockquote className={`whitespace-pre-line ${s.text.length < 90 ? "text-2xl font-semibold leading-snug" : ""}`}>“{s.text}”</blockquote>}
                 <figcaption className="mt-4 text-base leading-snug">
-                  <strong className="block text-lotus">{s.by}</strong>{s.context}
+                  <strong className="block text-lotus">{s.author}</strong>{s.context}
                 </figcaption>
               </figure>
             ))}
@@ -513,7 +551,10 @@ function Stories() {
   );
 }
 
-function Pricing() {
+async function Pricing() {
+  const shop = await journeyShop();
+  const { quest, sisters, bundle, apart, saving, extras, others } = shop;
+  const one = quest && sisters && quest.price !== sisters.price ? undefined : quest ?? sisters;
   return (
     <section id="pricing" className="section bg-water">
       <div className="wrap">
@@ -522,8 +563,9 @@ function Pricing() {
           lede={
             <>
               One special price, yours to keep and revisit. No subscriptions, no rushing — begin the day you join, at your
-              family’s own pace. That is <strong>less than ₹273 a day</strong> for one journey (₹2,999 ÷ 11 days), or{" "}
-              <strong>about ₹455 a day for mother and child together</strong> with the bundle.
+              family’s own pace.
+              {one && <> That is <strong>about {perDay(one.price)} a day</strong> for one journey ({rupees(one.price)} ÷ {journeyDays} days).</>}
+              {bundle && <> With the bundle it is <strong>about {perDay(bundle.price)} a day for mother and child together</strong>.</>}
             </>
           }
         >
@@ -532,23 +574,26 @@ function Pricing() {
 
         <div className="grid items-stretch gap-6 lg:grid-cols-3">
           {plans.map((p) => {
-            const best = p.id === "bundle";
+            const best = p.id === "bundle", product = shop[p.id];
+            if (!product) return null;
+            const was = best && saving ? `${rupees(apart)} separately` : product.regularPrice && product.regularPrice > product.price ? `Full value: ${rupees(product.regularPrice)}` : "";
             return (
               <article
                 key={p.id}
                 className={`flex flex-col rounded-[2rem] p-7 sm:p-8 ${best ? "order-first bg-lake text-white lg:order-none lg:-my-4 lg:py-12" : "bg-white"}`}
               >
-                {best && <p className="mb-4 self-start rounded-full bg-sun px-4 py-1 text-base font-bold text-lake">Best value · Save ₹999</p>}
+                {best && <p className="mb-4 self-start rounded-full bg-sun px-4 py-1 text-base font-bold text-lake">Best value{saving > 0 && ` · Save ${rupees(saving)}`}</p>}
                 <p className={`text-base font-semibold ${best ? "text-sun" : "text-lotus"}`}>{p.audience}</p>
-                <h3 className="mt-1 text-[1.7rem]">{p.title}</h3>
-                <p className="mt-3">{p.text}</p>
+                <h3 className="mt-1 text-[1.7rem]">{product.name}</h3>
+                <p className="mt-3 whitespace-pre-line">{product.description}</p>
+                <Previews {...product} className="mt-2" />
                 <p className="mt-5 flex flex-wrap items-baseline gap-x-3">
-                  <strong className="text-5xl leading-none">{best ? "₹4,999" : "₹2,999"}</strong>
-                  <s className="text-base">{p.was}</s>
+                  <strong className="text-5xl leading-none">{rupees(product.price)}</strong>
+                  {was && <s className="text-base">{was}</s>}
                 </p>
-                <p className="mt-3 text-base">{p.terms}</p>
-                <p className="font-semibold">{p.perDay}</p>
-                <AddToCart journey={p.id} className={`my-6 ${best ? "btn-sun" : "btn-primary"}`}>{p.cta}</AddToCart>
+                <p className="mt-3 text-base">{best ? "Bundle" : "Special"} price: {rupees(product.price)}{best && " for both journeys"} · one-time · self-paced</p>
+                <p className="font-semibold">About {perDay(product.price)} a day{best ? " — for both of you together" : ` for ${journeyDays} days`}</p>
+                <AddToCart id={product.id} className={`my-6 ${best ? "btn-sun" : "btn-primary"}`}>{p.cta} — {rupees(product.price)}</AddToCart>
                 <CheckList items={p.included} tone={best ? "text-sun" : "text-lotus"} />
               </article>
             );
@@ -561,26 +606,30 @@ function Pricing() {
           access problem, we will fix it for you.
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <article className="rounded-3xl bg-white p-7 sm:p-8">
-            <p className="font-semibold text-lotus">Add at checkout</p>
-            <h3 className="mt-1 text-2xl">Ayurveda Ebook &amp; Activity Book</h3>
-            <p className="mt-3">
-              A 53-page Ayurveda ebook and activity book to deepen your family’s conscious eating and daily rhythms — the
-              perfect companion to the Rainbow Plate petal.
-            </p>
-            <p className="mt-4"><strong className="text-xl">Add for just ₹299</strong> <s>₹333</s> · offered at checkout</p>
-          </article>
-          <article className="rounded-3xl bg-white p-7 sm:p-8">
-            <p className="font-semibold text-lotus">Checkout-page exclusive</p>
-            <h3 className="mt-1 text-2xl">The Rainbow Plate Course</h3>
-            <p className="mt-3">
-              Go deeper on conscious eating: 9 habits with 9 badges, video lessons, rainbow nutrition guides and the My
-              Happy Plate! workbook — a life skill your child can practise at their very next meal.
-            </p>
-            <p className="mt-4"><strong className="text-xl">₹1,999 on the checkout page</strong> <s>₹3,999 regular</s></p>
-          </article>
-        </div>
+        {extras.length + others.length > 0 && (
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {extras.map((p) => (
+              <article key={p.id} className="rounded-3xl bg-white p-7 sm:p-8">
+                <p className="font-semibold text-lotus">Add at checkout</p>
+                <h3 className="mt-1 text-2xl">{p.name}</h3>
+                <p className="mt-3 whitespace-pre-line">{p.description}</p>
+                <Previews {...p} className="mt-2" />
+                <p className="mt-4"><strong className="text-xl">{rupees(p.offerPrice ?? p.price)} on the checkout page</strong> {(p.regularPrice ?? p.price) > (p.offerPrice ?? p.price) && <s>{rupees(p.regularPrice ?? p.price)}</s>}</p>
+              </article>
+            ))}
+            {others.map((p) => (
+              <article key={p.id} className="flex flex-col items-start rounded-3xl bg-white p-7 sm:p-8">
+                {p.image && <Image src={p.image} alt="" width={480} height={600} unoptimized className="mb-5 h-56 w-auto rounded-2xl" />}
+                <p className="font-semibold text-lotus">{p.format}</p>
+                <h3 className="mt-1 text-2xl">{p.name}</h3>
+                <p className="mt-3 whitespace-pre-line">{p.description}</p>
+                <Previews {...p} className="mt-2" />
+                <p className="mt-4 mb-5"><strong className="text-3xl">{rupees(p.price)}</strong> {p.regularPrice && <s>{rupees(p.regularPrice)}</s>}</p>
+                <AddToCart id={p.id} label={`Add to cart: ${p.name}`} className="btn-primary mt-auto">Add to cart</AddToCart>
+              </article>
+            ))}
+          </div>
+        )}
 
         <article className="mt-6 grid gap-10 rounded-[2rem] bg-lake p-7 text-white sm:p-12 lg:grid-cols-2">
           <div>
@@ -639,13 +688,14 @@ function Bonuses() {
   );
 }
 
-function Faq() {
+async function Faq() {
+  const questions = faqs(await journeyShop());
   return (
     <section id="faq" className="section bg-blush">
       <div className="wrap max-w-4xl">
         <Heading kicker="Questions from Divine Sisters">Everything your heart is asking</Heading>
         <div className="divide-y divide-lake/20 border-y border-lake/20">
-          {faqs.map((f) => (
+          {questions.map((f) => (
             <details key={f.q} className="group">
               <summary className="flex list-none items-center justify-between gap-6 py-5 text-xl font-semibold leading-snug [&::-webkit-details-marker]:hidden">
                 {f.q}
@@ -660,7 +710,9 @@ function Faq() {
   );
 }
 
-function Closing() {
+async function Closing() {
+  const { singleLine, bundleLine } = await journeyShop();
+  const { invitationVideo } = await catalog();
   return (
     <section className="section bg-lake text-white">
       <div className="wrap">
@@ -672,9 +724,9 @@ function Closing() {
             with one small, loving yes — whenever your family is ready. Begin any day; the petals will wait for you.
           </p>
         </div>
-        <div className="mt-14 grid items-center gap-8 md:grid-cols-[260px_1fr] md:gap-12">
+        <div className={`mt-14 grid items-center gap-8 ${youtubePlayer(invitationVideo) ? "md:grid-cols-2" : "md:grid-cols-[260px_1fr]"} md:gap-12`}>
           {invitationVideo ? (
-            <video src={invitationVideo} controls playsInline preload="metadata" aria-label="A short invitation from Rajalaxmi" className="w-full rounded-3xl bg-black" />
+            <Video link={invitationVideo} title="A short invitation from Rajalaxmi" />
           ) : (
             <Image src={rajalaxmi} alt="Rajalaxmi Chandran, smiling" sizes="260px" className="petal w-full max-w-[260px]" />
           )}
@@ -694,19 +746,19 @@ function Closing() {
           <figcaption className="mt-3 text-base">— Divine Sister &amp; mother, family vision journey</figcaption>
         </figure>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <AddToCart journey="bundle" className="btn-sun">Yes — both journeys, ₹4,999</AddToCart>
+          <Buy journey="bundle" priced className="btn-sun">Yes — both journeys, </Buy>
           <Link href="#pricing" className="btn border-2 border-white hover:bg-white hover:text-lake">Compare the journeys</Link>
         </div>
         <p className="mt-8 max-w-3xl text-base text-white/85">
-          Special price ₹2,999 each · Full value ₹4,999 · Bundle price ₹4,999 for both journeys · Self-paced, begin any
-          day · 300+ divine families already blooming worldwide
+          {[singleLine, bundleLine, "Self-paced, begin any day", "300+ divine families already blooming worldwide"].filter(Boolean).join(" · ")}
         </p>
       </div>
     </section>
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const { bundle, saving } = await journeyShop();
   return (
     <>
       <SiteHeader />
@@ -729,7 +781,7 @@ export default function Home() {
         <Closing />
       </main>
       <SiteFooter />
-      <StickyBar />
+      {bundle && <StickyBar id={bundle.id} title={`Both journeys · ${rupees(bundle.price)}`} note={saving ? `Save ${rupees(saving)} · bundle price` : "Bundle price"} />}
     </>
   );
 }

@@ -13,82 +13,44 @@ export const INSTAGRAM = {
   url: "https://www.instagram.com/rainbowholysticfoundation",
 };
 
-export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
-
-/* ---------- products ---------- */
+/* ---------- journeys ---------- */
 
 export type ProductId = "quest" | "sisters" | "bundle";
 
-export const products: Record<
-  ProductId,
-  { name: string; price: number; headline: string; sub: string; pickName: string; pickSub: string; included: string[] }
-> = {
-  quest: {
-    name: "The Rainbow Lotus Quest",
-    price: 2999,
-    headline: "The Rainbow Lotus Quest",
-    sub: "An 11-day Divine Children Life Vision Journey for ages 3+ — 12 life skills through play, badges and joyful Team Quests.",
-    pickName: "The Rainbow Lotus Quest",
-    pickSub: "For Divine Children · ages 3+ · Special price (full value ₹4,999)",
-    included: [
-      "Video lessons on all 12 life-skill petals",
-      "Rainbow Lotus activity journal / workbook (Little Explorers 5–7 · Big Explorers 8–12 · parent-led 3–4)",
-      "11 days of quest cards with badges & Light Points",
-      "Lotus Star Chart to watch each petal bloom",
-      "Real examples from Rajalaxmi’s home",
-      "Day 1 & Day 11 petal scores to see the change",
-      "Champion Certificate on completion",
-      "Free Divine Community to share your wins",
-    ],
-  },
-  sisters: {
-    name: "Divine Sisters Life Vision Journey",
-    price: 2999,
-    headline: "Divine Sisters Life Vision",
-    sub: "Your own 11 days across the twelve petals — from celebrating you to financial abundance and spiritual wellbeing.",
-    pickName: "Divine Sisters Life Vision",
-    pickSub: "For women · your own 11 days · Special price (full value ₹4,999)",
-    included: [
-      "Recorded video lessons for all 11 days",
-      "Journey workbook & day cards for every petal",
-      "Divine routines — morning & evening rituals that hold",
-      "Joyous organised home & harmony in relationships",
-      "Technology for good & financial abundance",
-      "Your one-page Divine Life Vision",
-      "Signed Divine Promise — Dharma · Karma Yoga · Prasada Buddhi",
-      "Free Divine Community to share your wins",
-    ],
-  },
-  bundle: {
-    name: "The Family Bundle (both journeys)",
-    price: 4999,
-    headline: "Both journeys, blooming together",
-    sub: "Your child’s Rainbow Lotus Quest + your Divine Sisters Life Vision — 11 self-paced days each, petal by petal.",
-    pickName: "The Family Bundle",
-    pickSub: "Bundle price for both journeys",
-    included: [
-      "Everything in The Rainbow Lotus Quest for your child",
-      "Everything in Divine Sisters Life Vision for you",
-      "One shared family language of calm, gratitude & joy",
-      "Workbook, quest cards, badges & Champion Certificate",
-      "Your one-page Divine Life Vision & signed Divine Promise",
-      "Day 1 & Day 11 petal scores for both journeys",
-      "Real examples from Rajalaxmi’s home",
-      "Free Divine Community for the whole family’s wins",
-    ],
-  },
-};
+/** Product IDs in the shop's admin. */
+export const shopIds: Record<ProductId, string> = { quest: "RH-QUEST", sisters: "RH-SISTERS", bundle: "RH-BUNDLE" };
 
-export const ebook = { name: "Ayurveda Ebook & Activity Book", price: 299, regular: 333 };
-export const plateCourse = {
-  name: "The Rainbow Plate Course",
-  price: 1999,
-  regular: 3999,
-  included: [
-    "9 conscious-eating habits with 9 badges",
-    "Video lessons your child can practise at the next meal",
-    "Rainbow nutrition guides for the whole family",
-    "My Happy Plate! workbook",
+/** Prices charged are set in the shop's admin. Prices written in this file are only text, so change both. */
+const included: Record<ProductId, string[]> = {
+  quest: [
+    "Video lessons on all 12 life-skill petals",
+    "Rainbow Lotus activity journal / workbook (Little Explorers 5–7 · Big Explorers 8–12 · parent-led 3–4)",
+    "11 days of quest cards with badges & Light Points",
+    "Lotus Star Chart to watch each petal bloom",
+    "Real examples from Rajalaxmi’s home",
+    "Day 1 & Day 11 petal scores to see the change",
+    "Champion Certificate on completion",
+    "Free Divine Community to share your wins",
+  ],
+  sisters: [
+    "Recorded video lessons for all 11 days",
+    "Journey workbook & day cards for every petal",
+    "Divine routines — morning & evening rituals that hold",
+    "Joyous organised home & harmony in relationships",
+    "Technology for good & financial abundance",
+    "Your one-page Divine Life Vision",
+    "Signed Divine Promise — Dharma · Karma Yoga · Prasada Buddhi",
+    "Free Divine Community to share your wins",
+  ],
+  bundle: [
+    "Everything in The Rainbow Lotus Quest for your child",
+    "Everything in Divine Sisters Life Vision for you",
+    "One shared family language of calm, gratitude & joy",
+    "Workbook, quest cards, badges & Champion Certificate",
+    "Your one-page Divine Life Vision & signed Divine Promise",
+    "Day 1 & Day 11 petal scores for both journeys",
+    "Real examples from Rajalaxmi’s home",
+    "Free Divine Community for the whole family’s wins",
   ],
 };
 
@@ -105,7 +67,7 @@ export const plans: {
     terms: "Special price: ₹2,999 · one-time · self-paced",
     perDay: "Less than ₹273 a day for 11 days",
     cta: "Join the Quest — ₹2,999",
-    included: products.quest.included,
+    included: included.quest,
   },
   {
     id: "bundle",
@@ -116,7 +78,7 @@ export const plans: {
     terms: "Bundle price: ₹4,999 for both journeys · one-time · self-paced",
     perDay: "About ₹455 a day — for both of you together",
     cta: "Bloom together — ₹4,999",
-    included: products.bundle.included.filter((i) => !/petal scores|Real examples/.test(i)),
+    included: included.bundle.filter((i) => !/petal scores|Real examples/.test(i)),
   },
   {
     id: "sisters",
@@ -127,7 +89,7 @@ export const plans: {
     terms: "Special price: ₹2,999 · one-time · self-paced",
     perDay: "Less than ₹273 a day for 11 days",
     cta: "Begin my journey — ₹2,999",
-    included: products.sisters.included,
+    included: included.sisters,
   },
 ];
 
@@ -139,7 +101,6 @@ export const nav = [
   { label: "Stories", href: "/#stories" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Checkout", href: "/checkout" },
 ];
 
 /* ---------- hero ---------- */
@@ -304,13 +265,6 @@ export const stories = [
   { quote: "I am a blessed soul, I am growing, I am consistent, and I trust the process.", by: "Divine Sister", context: "Day 1 of the journey" },
 ];
 
-export const checkoutStories = [
-  { quote: "I was never this peaceful and calm after my deliveries. I started chanting Om with my toddlers daily, and I can sense it’s calming their souls too.", by: "Divine Sister & mother of toddlers" },
-  { quote: "Nowadays my son is eating without screen time. I thought that I can’t change that, but now it has happened because of you.", by: "Mother of a 4-year-old" },
-  { quote: "It brought my peace back.", by: "Divine Sister · Life Vision Journey" },
-  { quote: "We as a family created so much joy… this journey has been so valuable in helping both me and my kids reflect on our vision.", by: "Divine Sister & mother · family vision journey" },
-];
-
 /* ---------- bonuses ---------- */
 
 export const bonuses: { title: string; text: string; icon: LucideIcon }[] = [
@@ -330,7 +284,7 @@ export const faqs = [
   { q: "Is it live? What if we miss a day?", a: "Both journeys are fully self-paced with recorded video lessons. There are no fixed class times to miss — begin any day, pause for a busy week, and return when your home is ready. The petals wait patiently for you." },
   { q: "Is there WhatsApp support?", a: "The self-paced journeys do not include personal WhatsApp support — this is how Rajalaxmi keeps the special price gentle for every family. You are never alone, though: every journey includes the free Divine Community to share wins and encouragement. Personal support lives in her 1:1 coaching." },
   { q: "I’m not a mother. Is Divine Sisters for me?", a: "Yes, Divine Sister. The journey is for women in every season — routines, home, relationships, purpose, money and spiritual wellbeing. Mothers love it, and so do women walking their own path." },
-  { q: "How do I join, and how do I receive the journey?", a: "Tap any join button to open the checkout page, choose your journey, and pay securely (UPI, cards or PayPal once live payments are connected). The journeys are digital — video lessons and downloadable workbook and cards — so you can begin from anywhere in the world. Questions first? DM @rainbowholysticfoundation on Instagram." },
+  { q: "How do I join, and how do I receive the journey?", a: "Tap the button for your journey, log in or sign up, and it is saved in your cart. From there you can check out and pay securely by UPI or card. The journeys are digital — video lessons and downloadable workbook and cards — so you can begin from anywhere in the world. Questions first? DM @rainbowholysticfoundation on Instagram." },
   { q: "What if it doesn’t work for us? Is there a refund?", a: "As digital journeys, all sales are final and we do not offer refunds — please join with a whole heart. And if you ever face an access problem, message us and we will fix it for you. That is our promise." },
   { q: "We already struggle with screens and food. Will this help?", a: "Those are two of our most-loved petals: Screen Smart and Rainbow Plate. Families have shared wins like a 4-year-old eating without screens after Rajalaxmi’s guidance. For a deeper dive into conscious eating, the Rainbow Plate Course is offered at checkout for ₹1,999 (regular ₹3,999)." },
 ];

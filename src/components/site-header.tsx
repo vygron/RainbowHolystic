@@ -1,10 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { CircleUserRound, Menu, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { nav } from "@/lib/content";
 import { Brand } from "./brand";
+
+const round = "grid size-12 shrink-0 place-items-center rounded-full bg-water hover:text-lotus";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -14,7 +16,7 @@ export function SiteHeader() {
       className="sticky top-0 z-40 border-b border-line bg-white"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
-      <div className="wrap flex h-19 items-center justify-between gap-6">
+      <div className="wrap flex h-19 items-center justify-between gap-2 lg:gap-6">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-7 text-base font-semibold lg:flex">
           {nav.map((item) => (
@@ -24,9 +26,13 @@ export function SiteHeader() {
           ))}
           <Link href="/#pricing" className="btn btn-primary min-h-11">Begin the journey</Link>
         </nav>
+        <div className="flex items-center gap-2 max-lg:ml-auto">
+          <Link href="/account" aria-label="Your account" title="Your account" className={`${round} max-lg:hidden`}><CircleUserRound aria-hidden /></Link>
+          <Link href="/cart" aria-label="Your cart" title="Your cart" className={round}><ShoppingBag aria-hidden /></Link>
+        </div>
         <button
           type="button"
-          className="grid size-12 place-items-center rounded-full bg-water lg:hidden"
+          className={`${round} lg:hidden`}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -47,6 +53,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link href="/account" onClick={() => setOpen(false)} className="py-2.5 text-xl font-semibold">Your account</Link>
           <Link href="/#pricing" onClick={() => setOpen(false)} className="btn btn-primary mt-3">Begin the journey</Link>
         </div>
       </nav>

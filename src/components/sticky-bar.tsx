@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AddToCart } from "./add-to-cart";
 
 /** Phone-only purchase bar. Appears once the hero buttons have scrolled away. */
 export function StickyBar() {
@@ -25,7 +25,7 @@ export function StickyBar() {
           <strong className="block">Both journeys · ₹4,999</strong>
           <span className="text-lake-soft">Save ₹999 · bundle price</span>
         </p>
-        <Link href="/checkout?journey=bundle" className="btn btn-primary min-h-12 px-5">Go to checkout</Link>
+        <AddToCart journey="bundle" className="btn-primary min-h-12 px-5">Add to cart</AddToCart>
       </div>
     </div>
   );

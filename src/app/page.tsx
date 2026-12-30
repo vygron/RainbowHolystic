@@ -7,6 +7,7 @@ import plateArt from "@/assets/art-global-plate.webp";
 import sistersArt from "@/assets/art-global-sisters.webp";
 import rajalaxmi from "@/assets/rajalaxmi.jpg";
 import { BookCover } from "@/components/book-cover";
+import { AddToCart } from "@/components/add-to-cart";
 import { CoachingDialog } from "@/components/coaching-dialog";
 import { PetalExplorer } from "@/components/petal-explorer";
 import { SiteFooter } from "@/components/site-footer";
@@ -59,7 +60,7 @@ function Hero() {
         </p>
         <div id="hero-actions" className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="#pricing" className="btn btn-primary">See the journeys &amp; prices</Link>
-          <Link href="/checkout?journey=bundle" className="btn btn-outline bg-white">Try the demo checkout</Link>
+          <AddToCart journey="bundle" className="btn-outline bg-white">Get both journeys — ₹4,999</AddToCart>
         </div>
       </div>
       <Image
@@ -108,12 +109,12 @@ function Proof() {
 function Journeys() {
   const journeys = [
     {
-      id: "quest", art: childrenArt, shape: "petal", audience: "For Divine Children · Ages 3+", title: "The Rainbow Lotus Quest", cta: "Join the Quest",
+      id: "quest" as const, art: childrenArt, shape: "petal", audience: "For Divine Children · Ages 3+", title: "The Rainbow Lotus Quest", cta: "Join the Quest",
       alt: "Joyful children from cultures around the world drawing rainbows and lotus flowers beneath a glowing golden lotus",
       text: "An 11-day Divine Children Life Vision Journey. Twelve life skills — happy body, rainbow plate, feelings, screens, sleep, kindness, money and inner light — through video lessons, a colourful workbook, daily quest cards, badges and Light Points.",
     },
     {
-      id: "sisters", art: sistersArt, shape: "petal-flip", audience: "For Divine Sisters · Women", title: "Divine Sisters Life Vision Journey", cta: "Begin my journey",
+      id: "sisters" as const, art: sistersArt, shape: "petal-flip", audience: "For Divine Sisters · Women", title: "Divine Sisters Life Vision Journey", cta: "Begin my journey",
       alt: "Divine Sisters from cultures around the world laughing together beside a lotus pond",
       text: "Your own 11 days across the twelve petals — celebrate you, spiritual wellbeing, joyful home, divine routines, loving relationships, financial abundance — ending with your one-page Divine Life Vision and signed Divine Promise.",
     },
@@ -141,7 +142,7 @@ function Journeys() {
                   <strong className="text-3xl">₹2,999</strong>
                   <span className="block text-base text-lake-soft">Full value: <s>₹4,999</s></span>
                 </p>
-                <Link href={`/checkout?journey=${j.id}`} className="btn btn-primary">{j.cta}</Link>
+                <AddToCart journey={j.id} className="btn-primary">{j.cta}</AddToCart>
               </div>
             </article>
           ))}
@@ -163,7 +164,7 @@ function Journeys() {
               <span className="text-base">Bundle price: </span><strong className="text-4xl">₹4,999</strong> for both journeys
             </p>
             <p className="mt-1 text-base"><s>₹5,998 separately</s> · <strong>Save ₹999</strong></p>
-            <Link href="/checkout?journey=bundle" className="btn btn-primary mt-6 w-full sm:w-auto">Bloom together — ₹4,999</Link>
+            <AddToCart journey="bundle" className="btn-primary mt-6 w-full sm:w-auto">Bloom together — ₹4,999</AddToCart>
           </div>
         </article>
       </div>
@@ -250,8 +251,8 @@ function VideoStories() {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <Link href="/checkout?journey=quest" className="btn btn-sun">Join the Rainbow Lotus Quest</Link>
-          <Link href="/checkout?journey=sisters" className="btn border-2 border-white hover:bg-white hover:text-lake">Begin my Divine Sisters journey</Link>
+          <AddToCart journey="quest" className="btn-sun">Join the Rainbow Lotus Quest</AddToCart>
+          <AddToCart journey="sisters" className="border-2 border-white hover:bg-white hover:text-lake">Begin my Divine Sisters journey</AddToCart>
         </div>
       </div>
     </section>
@@ -406,7 +407,7 @@ function LifeSkills() {
           And for you, Divine Sister — whatever your season, your own 11 days across the same twelve petals.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Link href="/checkout?journey=bundle" className="btn btn-primary">Yes — bloom together, ₹4,999</Link>
+          <AddToCart journey="bundle" className="btn-primary">Yes — bloom together, ₹4,999</AddToCart>
           <Link href="#pricing" className="btn btn-outline">Compare the journeys</Link>
         </div>
       </div>
@@ -547,7 +548,7 @@ function Pricing() {
                 </p>
                 <p className="mt-3 text-base">{p.terms}</p>
                 <p className="font-semibold">{p.perDay}</p>
-                <Link href={`/checkout?journey=${p.id}`} className={`btn my-6 ${best ? "btn-sun" : "btn-primary"}`}>{p.cta}</Link>
+                <AddToCart journey={p.id} className={`my-6 ${best ? "btn-sun" : "btn-primary"}`}>{p.cta}</AddToCart>
                 <CheckList items={p.included} tone={best ? "text-sun" : "text-lotus"} />
               </article>
             );
@@ -555,7 +556,7 @@ function Pricing() {
         </div>
 
         <p className="mt-12 max-w-3xl text-base">
-          Tap any button to see the demo checkout page — no real payment is taken yet. Prefer to talk first? DM{" "}
+          Prefer to talk first? DM{" "}
           <strong>@rainbowholysticfoundation</strong> on Instagram. Digital journeys are final sale; if you ever have an
           access problem, we will fix it for you.
         </p>
@@ -693,7 +694,7 @@ function Closing() {
           <figcaption className="mt-3 text-base">— Divine Sister &amp; mother, family vision journey</figcaption>
         </figure>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <Link href="/checkout?journey=bundle" className="btn btn-sun">Yes — both journeys, ₹4,999</Link>
+          <AddToCart journey="bundle" className="btn-sun">Yes — both journeys, ₹4,999</AddToCart>
           <Link href="#pricing" className="btn border-2 border-white hover:bg-white hover:text-lake">Compare the journeys</Link>
         </div>
         <p className="mt-8 max-w-3xl text-base text-white/85">

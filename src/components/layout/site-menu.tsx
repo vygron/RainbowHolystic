@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { nav } from "@/lib/content";
 import { Brand } from "./brand";
+import { CartLink } from "@/components/cart/cart-link";
 
-export function SiteHeader() {
+/** `account` is the "Log in" or "My account" link, which only the server can choose. */
+export function SiteMenu({ account }: { account: React.ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -14,19 +16,21 @@ export function SiteHeader() {
       className="sticky top-0 z-40 border-b border-line bg-white"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
-      <div className="wrap flex h-19 items-center justify-between gap-6">
-        <Brand />
-        <nav aria-label="Main" className="hidden items-center gap-7 text-base font-semibold lg:flex">
+      <div className="wrap flex h-19 items-center justify-between gap-3 xl:gap-6">
+        <div className="mr-auto"><Brand /></div>
+        <nav aria-label="Main" className="hidden items-center gap-6 text-base font-semibold xl:flex">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className="py-2 hover:text-lotus">
               {item.label}
             </Link>
           ))}
-          <Link href="/#pricing" className="btn btn-primary min-h-11">Begin the journey</Link>
+          {account}
+          <Link href="/#pricing" className="btn btn-primary min-h-11">Begin Your Child’s Journey</Link>
         </nav>
+        <CartLink />
         <button
           type="button"
-          className="grid size-12 place-items-center rounded-full bg-water lg:hidden"
+          className="grid size-12 place-items-center rounded-full bg-water xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -39,7 +43,7 @@ export function SiteHeader() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg lg:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-b border-line bg-white shadow-lg xl:hidden"
       >
         <div className="wrap grid gap-1 py-4">
           {nav.map((item) => (
@@ -47,7 +51,8 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#pricing" onClick={() => setOpen(false)} className="btn btn-primary mt-3">Begin the journey</Link>
+          <div className="py-2.5 text-xl font-semibold">{account}</div>
+          <Link href="/#pricing" onClick={() => setOpen(false)} className="btn btn-primary mt-3">Begin Your Child’s Journey</Link>
         </div>
       </nav>
     </header>

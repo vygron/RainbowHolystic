@@ -1,37 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rainbow Holystic website
 
-## Getting Started
-
-First, run the development server:
+The landing page of Rainbow Holystic Foundation, with its cart and customer accounts. Next.js (App Router), TypeScript and Tailwind CSS.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run check   # types and lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Folder | What it holds |
+| --- | --- |
+| `src/app/` | Pages: the landing page, `cart`, `account`, `login`, `signup`, and `auth` for Google login |
+| `src/components/home/` | Sections of the landing page |
+| `src/components/layout/` | Header, menu, footer |
+| `src/components/products/` | Buy buttons, courses and book covers |
+| `src/components/account/`, `cart/` | Cart and customer account |
+| `src/components/ui/` | Small shared parts |
+| `src/lib/content.ts` | The page's own wording |
+| `src/lib/products.ts` | Joins that wording with the shop's products and prices |
+| `src/lib/shop/` | Talks to the checkout project |
+| `src/assets/` | Pictures |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Prices, product texts, preview links and testimonials are changed in the shop admin, not here.
 
-## Learn More
+## Product and policy pages
 
-To learn more about Next.js, take a look at the following resources:
+- `/products/<name>`: one page for each product on sale, from `getProductPages()` in `src/lib/products.ts`. Don't change an address once it is shared.
+- `/policies/<name>`: written and published in the shop admin. The footer links to the published ones.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Search engines and link previews
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/opengraph-image.jpg` is the picture shown when a link is shared on WhatsApp or Facebook (1200 × 630). Replace the file to change it.
+- `src/app/sitemap.ts` lists the pages for Google, `src/app/robots.ts` points to it. Cart, login and account pages are kept out of search.
+- `src/lib/site-url.ts` holds the public address. On Vercel it follows your own domain by itself.
 
-## Deploy on Vercel
+## Shop connection
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Products, prices, testimonials and customer accounts come from the checkout project (`CHECKOUT_URL`, see `.env.example`).
+On your own computer, start the checkout first (port 3001), then this site (port 3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# RainbowHolystic
+- Buy buttons open `/cart?add=ID` in a cart tab. The cart is the only way into the checkout.
+- If the shop can't be reached, a live site keeps its last good page.
+- If `CHECKOUT_URL` is not set, the built-in content is shown and the cart opens a message to us.
+- `SHOP_API_KEY` must be the same here and in the checkout project.
+
+## Shared with the Siddhi Buddhi website
+
+Both websites use the same cart and account. These files are identical in both projects, so change them in both:
+
+- `src/lib/shop/` (except `config.ts`), `src/components/account/`, `src/components/cart/cart-view.tsx`, `src/components/cart/cart-offers.tsx`, `src/components/policies/`, `src/components/ui/structured-data.tsx`
+- `src/app/account/`, `src/app/auth/`, `src/app/cart/`, `src/app/login/`, `src/app/signup/`, `src/app/forgot-password/`, `src/app/reset-password/`, `src/app/policies/`
+- `src/styles/shop.css`. Each website sets its own colours for it at the end of `globals.css`.

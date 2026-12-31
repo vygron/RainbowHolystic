@@ -1,0 +1,193 @@
+/* Cart, log in, sign up and account pages. The same file is used on both websites; each sets its own colours in globals.css. */
+@layer components {
+  .shop { font-size: 1.125rem; line-height: 1.5; color: var(--shop-ink); background: var(--shop-page); }
+  .shop h1, .shop h2, .shop h3 { font-family: var(--shop-heading); font-weight: 600; line-height: 1.2; color: var(--shop-ink); }
+  .shop-wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+  .shop-card { min-width: 0; background: #fff; border: 1px solid var(--shop-line); border-radius: 1.5rem; padding: 1.4rem; }
+  .shop-card > h2 { font-size: 1.6rem; }
+  .shop-soft { font-size: 1rem; color: var(--shop-soft); }
+  .shop-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.5rem 1.6rem; cursor: pointer;
+    border: 2px solid var(--shop-accent); border-radius: var(--shop-button); background: var(--shop-accent); color: #fff; font-weight: 700; line-height: 1.25; text-align: center;
+  }
+  .shop-btn:hover { filter: brightness(0.9); }
+  .shop-btn:disabled { opacity: 0.7; cursor: progress; }
+  .shop-btn-plain { background: transparent; color: var(--shop-ink); border-color: currentColor; }
+  .shop-btn-plain:hover { filter: none; background: var(--shop-tint); }
+
+  /* Log in and sign up */
+  .shop-auth { display: grid; gap: 0; overflow: hidden; padding: 0; margin-block: 2.5rem 4rem; }
+  .shop-art { position: relative; min-height: 11rem; }
+  .shop-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .shop-art p { position: absolute; inset: auto 0 0; padding: 4rem 1.75rem 1.5rem; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 0.72)); font-family: var(--shop-heading); font-size: 1.35rem; line-height: 1.3; font-weight: 600; }
+  /* A small picture, such as a book cover, is shown whole instead of filling the panel */
+  .shop-art-whole { display: grid; justify-items: center; align-content: center; gap: 1.25rem; padding: 1.75rem; background: var(--shop-band); }
+  .shop-art-whole img { position: static; width: auto; height: auto; max-width: min(100%, 20rem); max-height: 28rem; border-radius: 0.9rem; }
+  .shop-art-whole p { position: static; padding: 0; background: none; text-align: center; }
+  .shop-auth-form { padding: 1.75rem 1.4rem 2rem; }
+  .shop-auth-form h1 { font-size: 2.2rem; }
+
+  .shop-form { display: grid; gap: 1.1rem; }
+  .shop-form label { font-weight: 700; }
+  .shop-form input {
+    display: block; width: 100%; height: 3.25rem; margin-top: 0.25rem; padding-inline: 1rem;
+    border: 2px solid color-mix(in srgb, var(--shop-ink) 35%, transparent); border-radius: 0.75rem; background: #fff;
+  }
+  .shop-form input:focus { outline: 3px solid var(--shop-accent); outline-offset: 1px; }
+  .password { position: relative; }
+  .shop-form .password input { padding-right: 3.25rem; }
+  .password input::-ms-reveal { display: none; } /* Edge has its own eye */
+  .password button { position: absolute; right: 0.25rem; bottom: 0; display: grid; place-items: center; width: 2.75rem; height: 3.25rem; border-radius: 0.6rem; cursor: pointer; }
+  .shop-error, .shop-ok { padding: 0.9rem 1rem; border-radius: 0.75rem; font-weight: 700; }
+  .shop-error { background: #fef2f2; color: #991b1b; }
+  .shop-ok { background: #ecfdf3; color: #14532d; }
+  .shop-error:empty, .shop-ok:empty { display: none; }
+  .shop-google {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 1.5rem;
+    border: 2px solid color-mix(in srgb, var(--shop-ink) 35%, transparent); border-radius: 0.75rem; background: #fff; font-weight: 700;
+  }
+  .shop-google:hover { border-color: currentColor; }
+  .shop-or { display: flex; align-items: center; gap: 1rem; margin-block: 1.25rem; font-size: 1rem; }
+  .shop-or::before, .shop-or::after { content: ""; flex: 1; border-top: 1px solid var(--shop-line); }
+  .shop-note { margin-top: 1.1rem; font-size: 1rem; }
+  .shop-note a, .shop-link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Cart */
+  .shop-page { padding-block: 2.5rem 4.5rem; }
+  .shop-page h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 4vw, 2.75rem); }
+  .shop-split, .shop-column, .shop-sticky { display: grid; gap: 1.25rem; min-width: 0; align-items: start; }
+  .shop-card-title { margin-bottom: 1rem; }
+  .shop .shop-card-title { font-size: 1.4rem; }
+  .shop .shop-section-title { font-size: clamp(1.6rem, 3vw, 2rem); }
+  .shop-lines > li + li { border-top: 1px solid var(--shop-line); }
+  .shop-line { display: flex; gap: 1.1rem; padding-block: 1.25rem; line-height: 1.35; }
+  .shop-lines > li:first-child { padding-top: 0; }
+  .shop-order .shop-lines > li:last-child { padding-bottom: 0; }
+  .shop-line > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .shop-line-picture { flex-shrink: 0; width: 5.5rem; height: 6.75rem; border-radius: 0.75rem; object-fit: cover; background: var(--shop-tint); }
+  .shop-line-price { margin-top: 0.5rem; }
+  .shop-line-price strong { font-size: 1.25rem; }
+  .shop-line-price s { font-size: 1rem; color: var(--shop-soft); }
+  .shop-saving { color: #17693f; font-weight: 700; }
+  .shop-offers { display: grid; gap: 0.9rem; background: var(--shop-offer); }
+  .shop-offers .shop-card-title { margin-bottom: 0; }
+  .shop-offer { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; padding: 0.9rem; border: 2px solid transparent; border-radius: 1.1rem; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); cursor: pointer; }
+  .shop-offer:has(:checked) { border-color: #17693f; box-shadow: none; }
+  .shop-offer:has(:focus-visible) { outline: 3px solid var(--shop-accent); outline-offset: 2px; }
+  .shop-offer .shop-line-picture { align-self: start; width: 5rem; height: 6rem; }
+  .shop-offer-text { flex: 1; min-width: 0; line-height: 1.35; }
+  .shop-offer-text > * { display: block; }
+  .shop-offer-text .shop-soft { margin-top: 0.2rem; }
+  .shop-offer-add { display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; min-height: 2.75rem; padding-inline: 1.4rem; border: 2px solid var(--shop-accent); border-radius: var(--shop-button); color: var(--shop-accent); font-weight: 700; }
+  .shop-offer:has(:checked) .shop-offer-add { border-color: #17693f; background: #17693f; color: #fff; }
+  .shop-text-btn { min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .shop-link { display: inline-flex; align-items: center; justify-self: start; gap: 0.25rem; min-height: 2.75rem; }
+  .shop-prices { display: grid; gap: 0.6rem; }
+  .shop-prices > div { display: flex; justify-content: space-between; gap: 1.25rem; }
+  .shop-prices .shop-prices-total { margin-top: 0.3rem; padding-top: 0.9rem; border-top: 1px dashed var(--shop-line); font-size: 1.4rem; font-weight: 700; }
+  .shop-saved { margin-top: 0.9rem; padding: 0.6rem 1rem; border-radius: 0.75rem; background: #e8f3ec; color: #17693f; font-weight: 700; }
+  .shop-checkout-wide .shop-btn { width: 100%; margin-top: 1.25rem; }
+  .shop-trust { display: flex; gap: 0.75rem; padding-inline: 0.5rem; font-size: 1rem; line-height: 1.4; color: var(--shop-soft); }
+  .shop-trust svg { flex-shrink: 0; color: var(--shop-accent); }
+  .shop-bottom-bar { display: none; }
+  .shop-empty { display: grid; justify-items: center; gap: 0.75rem; padding-block: 3rem; text-align: center; }
+  .shop-empty-icon, .shop-tile-icon { display: grid; place-items: center; flex-shrink: 0; width: 4rem; height: 4rem; border-radius: 50%; background: var(--shop-tint); color: var(--shop-accent); }
+  .shop-empty .shop-btn { margin-top: 0.75rem; }
+
+  /* Policy pages */
+  .shop-policy { display: grid; gap: 1rem; max-width: 50rem; margin-inline: auto; overflow-wrap: anywhere; }
+  .shop-policy h1 { margin-bottom: 0.25rem; }
+  .shop-policy h2 { margin-top: 0.9rem; font-size: 1.45rem; }
+  .shop-policy p { white-space: pre-line; }
+  .shop-policy ul { display: grid; gap: 0.4rem; padding-left: 1.4rem; list-style: disc; }
+
+  /* My account */
+  .shop-hero { background: var(--shop-band); color: #fff; padding-block: 2rem; }
+  .shop-hero .shop-wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 4.5rem; }
+  .shop-hello { font-family: var(--shop-heading); font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.2; }
+  .shop-avatar { display: grid; place-items: center; flex-shrink: 0; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--shop-badge); color: var(--shop-badge-ink); font-family: var(--shop-heading); font-size: 2rem; font-weight: 600; line-height: 1; }
+  .shop-who { min-width: 0; overflow-wrap: anywhere; }
+  .shop-account { display: grid; gap: 1.25rem; margin-top: 1.75rem; padding-bottom: 4.5rem; align-items: start; }
+  .shop-side { min-width: 0; }
+  .shop-menu { padding: 0.6rem; }
+  .shop-menu a, .shop-menu button { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3rem; padding: 0.4rem 1rem; border-radius: 0.9rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .shop-menu a:hover, .shop-menu button:hover { background: var(--shop-tint); }
+  .shop-menu a[aria-current] { background: var(--shop-accent); color: #fff; }
+  .shop-help { margin-top: 1rem; padding-inline: 1rem; font-size: 1rem; color: var(--shop-soft); }
+  .shop-help a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  .shop-tiles { display: grid; gap: 1rem; }
+  .shop-tiles a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1.1rem; line-height: 1.35; transition: border-color 0.18s; }
+  .shop-tiles a:hover { border-color: var(--shop-accent); }
+  .shop-tiles strong { display: block; }
+  .shop-tile-icon { width: 3.25rem; height: 3.25rem; }
+
+  .shop-library { display: grid; gap: 0.9rem; }
+  .shop-library li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--shop-tint); }
+  .shop-library h3 { flex: 1 1 12rem; font-size: 1.2rem; }
+
+  .shop-order { padding: 0; overflow: hidden; }
+  .shop-order > dl { display: flex; flex-wrap: wrap; gap: 0.6rem 2.25rem; padding: 1rem 1.4rem; background: var(--shop-tint); }
+  .shop-order dt { font-size: 1rem; color: var(--shop-soft); line-height: 1.3; }
+  .shop-order dd { font-weight: 700; }
+  .shop-order-body { display: grid; justify-items: start; gap: 1rem; padding: 1.25rem 1.4rem 0.75rem; }
+  .shop-order-body > ul { width: 100%; }
+  .shop-order-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+  .shop-tag { padding: 0.15rem 0.85rem; border-radius: 99px; font-family: inherit; font-size: 1rem; font-weight: 700; }
+  .shop-tag-good { background: #dcfce7; color: #14532d; }
+  .shop-tag-waiting { background: #fff1cc; color: #6b4300; }
+  .shop-tag-plain { background: #e8ecef; color: #33414a; }
+
+  .shop-progress li { position: relative; display: flex; gap: 1rem; padding-bottom: 1.4rem; }
+  .shop-progress li:last-child { padding-bottom: 0; }
+  .shop-progress li > span { z-index: 1; display: grid; place-items: center; flex-shrink: 0; width: 1.75rem; height: 1.75rem; border: 2px solid var(--shop-line); border-radius: 50%; background: #fff; color: #fff; }
+  .shop-progress .shop-progress-done > span { border-color: #17693f; background: #17693f; }
+  .shop-progress li + li::before { content: ""; position: absolute; left: 0.8125rem; bottom: calc(100% - 0.1rem); height: 100%; max-height: calc(100% - 1.6rem); border-left: 2px solid var(--shop-line); }
+
+  .shop-pair { display: grid; gap: 1.25rem; }
+  .shop-pair p { overflow-wrap: anywhere; }
+  .shop-add { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; border-style: dashed; border-width: 2px; color: var(--shop-accent); font-weight: 700; cursor: pointer; }
+  .shop-add:hover { background: var(--shop-tint); }
+  .shop .shop-address-label { display: flex; align-items: center; gap: 0.75rem; font-size: 1.25rem; }
+  .shop-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  .shop-form .shop-choices { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .shop-choices legend { margin-bottom: 0.35rem; font-weight: 700; }
+  .shop-choices label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 1.1rem; border: 2px solid var(--shop-line); border-radius: 99px; cursor: pointer; }
+  .shop-choices label:has(:checked) { border-color: var(--shop-accent); background: var(--shop-tint); }
+  .shop-check { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
+  .shop-form :is([type="radio"], [type="checkbox"]) { display: inline-block; width: 1.25rem; height: 1.25rem; margin: 0; padding: 0; accent-color: var(--shop-accent); }
+
+  @media (width >= 40rem) {
+    .shop-card { padding: 1.75rem; }
+    .shop-offer { flex-wrap: nowrap; }
+    .shop-offer-add { width: auto; }
+    .shop-menu { padding: 0.6rem; }
+    .shop-order { padding: 0; }
+    .shop-order > dl, .shop-order-body { padding-inline: 1.75rem; }
+    .shop-tiles, .shop-pair { grid-template-columns: 1fr 1fr; }
+    .shop-tiles a { padding: 1.25rem; }
+    .shop-form { grid-template-columns: 1fr 1fr; }
+    .shop-form > :not(.shop-half) { grid-column: 1 / -1; }
+  }
+  @media (width < 60rem) {
+    .shop-art-whole img { max-height: 11rem; }
+    /* On phones the menu is one row that you swipe */
+    .shop-menu { overflow-x: auto; }
+    .shop-menu ul { display: flex; width: max-content; }
+    .shop-help { display: none; }
+    .shop-checkout-wide { display: none; }
+    .shop-bottom-bar { position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem max(0.75rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--shop-line); background: #fff; }
+    .shop-bottom-bar p { display: grid; line-height: 1.2; }
+    .shop-bottom-bar strong { font-size: 1.3rem; }
+    .shop-bottom-bar .shop-btn { flex: 1; max-width: 18rem; }
+  }
+  @media (width >= 60rem) {
+    .shop-auth { grid-template-columns: 1fr 1fr; }
+    .shop-auth-form { padding: 3rem; }
+    .shop-art p { font-size: 1.7rem; }
+    .shop-split { grid-template-columns: minmax(0, 1fr) 22rem; }
+    .shop-account { grid-template-columns: 17rem minmax(0, 1fr); }
+    .shop-sticky, .shop-side { position: sticky; top: 6.5rem; }
+  }
+  .shop-auth { padding: 0; }
+}

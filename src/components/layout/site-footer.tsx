@@ -1,5 +1,6 @@
 import Image from "next/image";
 import logo from "@/assets/logo.jpg";
+import { PolicyLinks } from "@/components/policies/policy-links";
 import { INSTAGRAM } from "@/lib/content";
 
 export function SiteFooter() {
@@ -10,8 +11,9 @@ export function SiteFooter() {
         <div className="max-w-2xl text-base">
           <p className="font-display text-xl font-semibold">Rainbow Holystic Foundation</p>
           <p className="mt-2">
-            Founded by Rajalaxmi Chandran, Women &amp; Children Divine Life Coach — empowering women and children to live
-            calm, joyful and purposeful lives rooted in spiritual wisdom.
+            Founded by Rajalaxmi Chandran, Women &amp; Children Divine Life Coach — nurturing divine sisters and
+            divine children to awaken to the divine life within, and to live calm, joyful and purposeful lives rooted in
+            spiritual wisdom and connected with Mother Nature — the sun within, the strong tree, the rainbow and the lotus.
           </p>
           <p className="mt-3">
             Follow along:{" "}
@@ -20,6 +22,7 @@ export function SiteFooter() {
             </a>{" "}
             on Instagram · Digital journeys are final sale; access problems will always be fixed.
           </p>
+          <PolicyLinks className="mt-3 flex flex-wrap gap-x-5" linkClassName="inline-block py-1.5 font-semibold underline underline-offset-4 hover:text-lotus" />
         </div>
       </div>
     </footer>

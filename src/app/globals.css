@@ -50,7 +50,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 3.25rem; padding: 0.5rem 1.6rem; border-radius: 999px;
-    font-weight: 600; line-height: 1.25; text-align: center;
+    font-weight: 600; line-height: 1.25; text-align: center; text-wrap: balance;
     transition: background-color 0.18s, color 0.18s, border-color 0.18s;
   }
   .btn-primary { background: var(--color-lotus); color: #fff; }
@@ -68,6 +68,20 @@
   mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
 }
 
+/* On phones, story cards sit in one row that you swipe */
+@media (max-width: 767px) {
+  .swipe { display: flex; align-items: flex-start; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding: 0 1.25rem 0.75rem; scroll-padding-inline: 1.25rem; }
+  .swipe > * { flex: 0 0 84%; scroll-snap-align: start; }
+}
+
+/* The cloud drifts off the sun once, when the page opens to it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sun-cloud { animation: cloud-passes linear both; animation-timeline: view(); animation-range: entry 60% cover 65%; }
+  }
+}
+@keyframes cloud-passes { from { transform: translateX(28px); } to { transform: translateX(-52px); } }
+
 @media (max-width: 640px) {
   .petal { border-radius: 4.5rem 1.25rem 4.5rem 1.25rem; }
   .petal-flip { border-radius: 1.25rem 4.5rem 1.25rem 4.5rem; }
@@ -76,4 +90,12 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Colours for styles/shop.css */
+@layer base {
+  :root {
+    --shop-accent: #c22a68; --shop-ink: #12364a; --shop-soft: #48646f; --shop-line: #cfe0e8; --shop-tint: #e6f3f9; --shop-page: #f3f8fb;
+    --shop-band: #12364a; --shop-badge: #f8bf45; --shop-badge-ink: #12364a; --shop-offer: #fff4d6; --shop-button: 999px; --shop-heading: var(--font-laila), Georgia, serif;
+  }
 }

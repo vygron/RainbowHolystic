@@ -25,13 +25,13 @@ export function PetalExplorer() {
   return (
     <div>
       <div className="mb-10 inline-flex gap-1 rounded-full bg-white p-1.5" role="group" aria-label="Whose petals to show">
-        {([["children", "For my child"], ["sisters", "For me, Divine Sister"]] as const).map(([id, text]) => (
+        {([["children", "For my divine child"], ["sisters", "For me, Divine Sister"]] as const).map(([id, text]) => (
           <button
             key={id}
             type="button"
             aria-pressed={mode === id}
             onClick={() => { setMode(id); setActive(0); }}
-            className="min-h-12 whitespace-nowrap rounded-full px-3.5 text-base font-semibold sm:px-5 sm:text-lg transition-colors aria-pressed:bg-lake aria-pressed:text-white"
+            className="min-h-12 rounded-full px-3 min-[360px]:whitespace-nowrap min-[360px]:px-3.5 text-base font-semibold sm:px-5 sm:text-lg transition-colors aria-pressed:bg-lake aria-pressed:text-white"
           >
             {text}
           </button>

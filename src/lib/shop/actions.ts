@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { callShop, ShopError, shopUrl } from "./api";
+import { callShop, ShopError, checkoutUrl } from "./api";
 import { brand, support } from "./config";
 import { safeNext } from "./links";
 import { dropSession, keepSession, sessionToken } from "./session";
@@ -61,9 +61,9 @@ export async function resetPassword(_: FormState, form: FormData) {
  */
 export async function startCheckout(items: string[], offers: string[]) {
   return attempt(async () => {
-    if (!shopUrl) return { go: support.href }; // not connected yet, so orders go through a message
+    if (!checkoutUrl) return { go: support.href }; // not connected yet, so orders go through a message
     const { ticket } = await callShop<{ ticket: string }>("/api/checkout/start", { token: await sessionToken(), body: { brand, items: items.join(","), offers: offers.join(",") } });
-    return { go: `${shopUrl}/checkout/enter?ticket=${encodeURIComponent(ticket)}` };
+    return { go: `${checkoutUrl}/checkout/enter?ticket=${encodeURIComponent(ticket)}` };
   });
 }
 

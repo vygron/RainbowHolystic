@@ -39,13 +39,13 @@ Prices, product texts, preview links and testimonials are changed in the shop ad
 
 ## Shop connection
 
-Products, prices, testimonials and customer accounts come from the checkout project (`CHECKOUT_URL`, see `.env.example`).
-On your own computer, start the checkout first (port 3001), then this site (port 3000).
+Products, prices, testimonials and customer accounts come from checkout-api (`API_URL`). The cart opens the checkout website at `CHECKOUT_URL` (see `.env.example`).
+On your own computer, start checkout-api (port 3003) and the checkout website (port 3001), then this site (port 3000).
 
 - Buy buttons open `/cart?add=ID` in a cart tab. The cart is the only way into the checkout.
 - If the shop can't be reached, a live site keeps its last good page.
-- If `CHECKOUT_URL` is not set, the built-in content is shown and the cart opens a message to us.
-- `SHOP_API_KEY` must be the same here and in the checkout project.
+- If `CHECKOUT_URL` is not set, the cart opens a message to us.
+- `SHOP_API_KEY` must be the same here and in checkout-api.
 
 ## Shared with the Siddhi Buddhi website
 

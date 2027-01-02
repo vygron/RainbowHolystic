@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { shopUrl } from "./api";
+import { apiUrl } from "./api";
 import { brand } from "./config";
 
 export type ShopProduct = {
@@ -41,9 +41,9 @@ export type Catalog = { products: ShopProduct[]; offers: ShopOffer[]; testimonia
 export async function getCatalog(): Promise<Catalog | null> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 15, expire: 86_400 });
-  if (!shopUrl) return null;
+  if (!apiUrl) return null;
   try {
-    const res = await fetch(`${shopUrl}/api/catalog?brand=${brand}`, { signal: AbortSignal.timeout(10_000) });
+    const res = await fetch(`${apiUrl}/api/catalog?brand=${brand}`, { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(`The shop answered ${res.status}`);
     return await res.json();
   } catch (error) {

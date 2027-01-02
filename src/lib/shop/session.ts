@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { callShop, ShopError, shopUrl } from "./api";
+import { callShop, ShopError, checkoutUrl } from "./api";
 
 const COOKIE = "account";
 
@@ -34,7 +34,7 @@ export const currentCustomer = cache(async (): Promise<Customer | null> => {
   if (!token) return null;
   try {
     const customer = await callShop<Customer>("/api/customer/me", { token, method: "GET" });
-    for (const item of customer.orders.flatMap((o) => o.items)) if (item.image) item.image = shopUrl + item.image;
+    for (const item of customer.orders.flatMap((o) => o.items)) if (item.image) item.image = checkoutUrl + item.image;
     return customer;
   } catch (error) {
     if (error instanceof ShopError && error.status === 401) return null;
